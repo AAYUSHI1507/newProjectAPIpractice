@@ -139,3 +139,6 @@ building on it:
 - `await` the write and surface real errors with a `500`
 - Add a `start` script to `package.json`
 - Move to a real datastore once the file starts to hurt
+
+- <img width="1731" height="2152" alt="image" src="https://github.com/user-attachments/assets/6d07d058-e5fa-4902-800a-4d227c47ca66" />
+
