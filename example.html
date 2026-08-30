@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>html Document rendered in nodejs</title>
+    <style>
+        :root {
+            --deep: #092328;
+            --teal: #12544F;
+            --green: #2A835F;
+            --sage: #8BBB92;
+            --mist: #E6F2E9;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            background: radial-gradient(circle at 20% 0%, #12544F 0%, #092328 55%);
+            color: var(--mist);
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 0 0 6px;
+            font-size: 2rem;
+            letter-spacing: .5px;
+            color: var(--sage);
+        }
+
+        body > p {
+            text-align: center;
+            margin: 0 0 32px;
+            color: rgba(230, 242, 233, .65);
+            font-style: italic;
+        }
+
+        form {
+            max-width: 520px;
+            margin: 0 auto 32px;
+            padding: 28px 32px 32px;
+            background: rgba(9, 35, 40, .72);
+            border: 1px solid rgba(139, 187, 146, .28);
+            border-top: 4px solid var(--green);
+            border-radius: 14px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .38);
+        }
+
+        form h2 {
+            margin: 0 0 24px;
+            font-size: 1.25rem;
+            color: var(--sage);
+            border-bottom: 1px solid rgba(139, 187, 146, .22);
+            padding-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--sage);
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            margin-bottom: 20px;
+            padding: 12px 14px;
+            font-size: .95rem;
+            color: var(--mist);
+            background: rgba(18, 84, 79, .35);
+            border: 1px solid rgba(139, 187, 146, .3);
+            border-radius: 8px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(42, 131, 95, .3);
+        }
+
+        input::placeholder { color: rgba(139, 187, 146, .5); }
+
+        /* Yes / No radio row */
+        .radio-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            margin: 0;
+            padding: 11px 14px;
+            cursor: pointer;
+            background: rgba(18, 84, 79, .3);
+            border: 1px solid rgba(139, 187, 146, .25);
+            border-radius: 8px;
+            transition: background .2s, border-color .2s;
+        }
+
+        .radio-group label:hover {
+            background: rgba(42, 131, 95, .3);
+            border-color: var(--green);
+        }
+
+        input[type="radio"] {
+            accent-color: var(--green);
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        button {
+            padding: 12px 22px;
+            margin-right: 10px;
+            font-size: .9rem;
+            font-weight: 600;
+            letter-spacing: .5px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform .15s, background .2s, box-shadow .2s;
+        }
+
+        button:active { transform: translateY(1px); }
+
+        button[type="submit"] {
+            color: var(--deep);
+            background: linear-gradient(135deg, var(--sage), var(--green));
+            border: none;
+            box-shadow: 0 6px 16px rgba(42, 131, 95, .35);
+        }
+
+        button[type="submit"]:hover { box-shadow: 0 8px 22px rgba(42, 131, 95, .5); }
+
+        #showHideBtn {
+            color: var(--sage);
+            background: transparent;
+            border: 1px solid var(--sage);
+        }
+
+        #showHideBtn:hover {
+            color: var(--deep);
+            background: var(--sage);
+        }
+
+        /* Submitted data table */
+        #SubmittedData {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        #SubmittedData table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            background: rgba(9, 35, 40, .72);
+            border: 1px solid rgba(139, 187, 146, .25);
+            border-radius: 12px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+        }
+
+        #SubmittedData caption {
+            padding: 16px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--deep);
+            background: var(--sage);
+        }
+
+        #SubmittedData th {
+            padding: 13px 16px;
+            font-size: .76rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-align: left;
+            color: var(--mist);
+            background: var(--green);
+        }
+
+        #SubmittedData td {
+            padding: 13px 16px;
+            font-size: .9rem;
+            border-top: 1px solid rgba(139, 187, 146, .16);
+        }
+
+        #SubmittedData tbody tr:nth-child(even) { background: rgba(18, 84, 79, .28); }
+
+        #SubmittedData tbody tr:hover { background: rgba(42, 131, 95, .32); }
+
+        #SubmittedData .badge {
+            display: inline-block;
+            padding: 3px 11px;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .5px;
+            border-radius: 999px;
+            color: var(--deep);
+            background: var(--sage);
+        }
+
+        #SubmittedData .badge.no {
+            color: var(--sage);
+            background: transparent;
+            border: 1px solid rgba(139, 187, 146, .45);
+        }
+
+        #SubmittedData .empty {
+            padding: 22px;
+            text-align: center;
+            color: rgba(230, 242, 233, .6);
+            background: rgba(9, 35, 40, .72);
+            border: 1px dashed rgba(139, 187, 146, .3);
+            border-radius: 12px;
+        }
+
+        @media (max-width: 560px) {
+            #SubmittedData th, #SubmittedData td { padding: 10px; font-size: .82rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <h1> Html Document rendered in node js</h1>
+    <p> Nice to meet you.</p>
+    <form id="form1">
+        <h2>Student Registration Form</h2>
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" />
+
+        <label>Got Admission</label>
+        <div class="radio-group">
+            <label for="admissionYes">
+                <input type="radio" name="gotAdmission" id="admissionYes" value="Yes"> Yes
+            </label>
+            <label for="admissionNo">
+                <input type="radio" name="gotAdmission" id="admissionNo" value="No"> No
+            </label>
+        </div>
+
+        <button type="submit">Submit</button>
+        <button type="button" id="showHideBtn">Show Details</button>
+
+    </form>
+    <div id="SubmittedData"></div>
+</body>
+<script>
+    const subForm = document.getElementById('form1');
+    const submittedDataDiv = document.getElementById('SubmittedData');
+    const showHideButton = document.getElementById('showHideBtn');
+    var showHideStatus = false; // true: show, false: hide
+
+    let pChild = document.createElement('div');
+
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[ch]));
+
+    subForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const entry = Object.fromEntries(new FormData(subForm));
+        let stringEntry = JSON.stringify(entry)
+        //alert(stringEntry)
+        try {
+            let res = await fetch('/api/submit', {
+                method: 'POST',
+                headers: {
+
+                    'Content-Type': 'application/json'
+
+                },
+                body: stringEntry
+            })
+
+            if (!res.ok) {
+                const failure = await res.json().catch(() => ({}));
+                throw new Error(failure.error || `Issue in sending the data ${res.status} : ${res.statusText}`)
+            }
+
+            alert(`Data successfully sent to the server...`)
+
+        } catch (error) {
+            console.log(error);
+            alert(error.message);
+        }
+
+
+    })
+
+    showHideButton.addEventListener('click', async (event) => {
+        showHideStatus = !showHideStatus; // to flip it on every click
+        event.preventDefault();
+    
+        console.log(showHideStatus)
+        if (showHideStatus === false) {
+            submittedDataDiv.innerHTML = '';
+            showHideButton.innerText = 'Show Submitted data';
+            showHideStatus = false;
+            console.log(showHideStatus)
+        } else if (showHideStatus === true) {
+            alert('button clicked')
+            try {
+                console.log('Succesfully clicked on show etails')
+                let res = await fetch('/showSubmittedData');
+                if (!res.ok) {
+                    throw Error(`Issue: ${res.status}: ${res.statusText} : ${res.text}`)
+                }
+                let resJSobj = res.json();
+                resJSobj.then((data) => {
+                    console.log(data);
+                    if (!data.length) {
+                        pChild.innerHTML = `<div class="empty">No entries submitted yet.</div>`;
+                        return;
+                    }
+                    pChild.innerHTML = `
+                        <table>
+                            <caption>Submitted Registrations</caption>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Got Admission</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.map((e, index) => `
+                                    <tr>
+                                        <td>${index + 1}</td>
+                                        <td>${e.name ? escapeHtml(e.name) : '-'}</td>
+                                        <td>${e.email ? escapeHtml(e.email) : '-'}</td>
+                                        <td>${e.gotAdmission
+                                                ? `<span class="badge">Yes</span>`
+                                                : `<span class="badge no">No</span>`}</td>
+                                    </tr>`).join('')}
+                            </tbody>
+                        </table>`;
+                }).catch(e => console.log(e))
+
+            } catch (e) {
+                console.log(e)
+            }
+            
+            submittedDataDiv.appendChild(pChild);
+            showHideButton.innerText = 'Hide Submitted data';
+            showHideStatus = true;
+        }
+        console.log(' ----')
+        console.log(showHideStatus)
+
+
+    })
+    
+    //console.log(showHideStatus)
+</script>
+
+</html>

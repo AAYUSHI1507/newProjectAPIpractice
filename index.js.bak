@@ -1,0 +1,47 @@
+const port = 3000
+const http = require('http');
+const fs = require('fs');
+const url  = require('url')
+const { timeStamp } = require('console');
+
+// import { readFile } from "node:fs";
+
+const INDEX_FILE = './example.html'
+let finalData;
+function readDataFile(datalistFile) {
+
+    fs.readFile(datalistFile, function (err, data) {
+        if (err) {
+            finalData = `<p>THere is the error ${err.status}</p>`;
+            return console.error(err);
+        }
+        // console.log("Data read : " + data.toString());
+        finalData = data.toString();
+        // console.log('Data re: '+ finalData);
+
+
+    });
+    console.log(finalData?.slice(0, 10) + '...\n');
+    console.timeStamp('str');
+    return finalData
+}
+
+const server = http.createServer((req, res) => {
+    // const { url, method } = req;
+    const parsedUrl = url.parse(req.url);
+    console.log(parsedUrl);
+    // Get different parts of the url
+    const pathName  = parsedUrl.path;
+    const queryUrl = parsedUrl.query;
+    if (req.method === 'GET' && req.url === '/') {
+        res.writeHead(200, { 'Content-Type': 'text/html' });
+        res.write(`You made a ${req.method} request to ${req.url}`)
+        res.write(`Path Name: ${pathName} , query: ${queryUrl}, fullUrl: ${req.url}`)
+        res.end(readDataFile(INDEX_FILE));
+    }
+
+});
+server.listen(port, () => {
+    console.log(`Server running at http://localhost:${port}/`);
+});
+
